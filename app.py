@@ -11,6 +11,12 @@ app = FastAPI(title="Fraud Detection API")
 # Mount static files for the frontend
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
+from fastapi.responses import RedirectResponse
+
+@app.get("/")
+def read_root():
+    return RedirectResponse(url="/static/index.html")
+
 # Load the trained XGBoost model
 MODEL_PATH = "fraud_detection_xgboost.pkl"
 if os.path.exists(MODEL_PATH):
